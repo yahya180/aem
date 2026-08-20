@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* === CONFIGURATION DU THEME (Bleu foncé + Or) === */
+@layer base {
+  :root {
+    --background: 222 47% 11%; /* Bleu nuit foncé */
+    --foreground: 210 40% 98%; /* Texte Blanc */
+
+    --card: 222 47% 11%; /* Fond des cartes (identique au fond) */
+    --card-foreground: 210 40% 98%; /* Texte des cartes en blanc */
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 45 93% 47%; /* Boutons principaux en Doré */
+    --primary-foreground: 222 47% 11%; /* Texte sur bouton doré en bleu foncé */
+
+    --secondary: 217 33% 17%; /* Fond secondaire (bleu un peu plus clair) */
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20.2% 65.1%; /* Texte gris/bleu pour les labels */
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 72% 51%; /* Rouge pour suppression */
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%; /* Bordures des inputs et cartes */
+    --input: 217 33% 20%; /* Fond des inputs (légèrement plus clair pour les distinguer) */
+    --ring: 45 93% 47%; /* Anneau de focus en doré */
+
+    --radius: 0.75rem;
+  }
+}
+
+/* === FORCAGE DES INPUTS POUR ETRE SUR === */
+input[type="text"], 
+input[type="password"], 
+input[type="email"], 
+input[type="tel"], 
+input[type="number"], 
+textarea, 
+select {
+  background-color: hsl(217 33% 20%) !important; /* Fond bleu pour l'input */
+  color: hsl(210 40% 98%) !important; /* Texte blanc obligatoire */
+  border: 1px solid hsl(217 33% 17%) !important;
+  border-radius: 0.5rem !important;
+  padding: 0.75rem !important;
+  width: 100% !important;
+  outline: none !important;
+}
+
+/* Couleur du texte indicatif (placeholder) */
+input::placeholder, textarea::placeholder {
+  color: hsl(215 20.2% 65.1%) !important;
+}
+
+/* Les options dans le menu déroulant */
+select option {
+  background-color: hsl(222 47% 11%) !important;
+  color: white !important;
+}
+
+/* === BOUTONS === */
+button[type="submit"] {
+  background-color: hsl(221, 52%, 51%) !important; /* Doré */
+  color: hsl(222 47% 11%) !important; /* Bleu */
+  font-weight: bold !important;
+  padding: 12px 24px !important;
+  border-radius: 0.5rem !important;
+  border: none !important;
+  cursor: pointer !important;
+}
+
+button[type="submit"]:hover {
+  background-color: hsl(207, 93%, 40%) !important;
+}
+
+/* Boutons secondaires (Outline) */
+button[class*="outline"], button[class*="Outline"] {
+  background-color: transparent !important;
+  color: hsl(218, 93%, 47%) !important; /* Texte doré */
+  border: 1px solid hsl(201, 93%, 47%) !important; /* Bordure dorée */
+  border-radius: 0.5rem !important;
+  padding: 12px 24px !important;
+}
+
+button[class*="outline"]:hover {
+  background-color: hsla(45, 93%, 47%, 0.1) !important;
+}
+
+/* === TABLEAUX === */
+table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+}
+
+th {
+  background-color: hsl(222 47% 11%) !important;
+  color: hsl(45 93% 47%) !important; /* En-têtes en doré */
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 16px !important;
+  text-align: right !important;
+  border-bottom: 2px solid hsl(45 93% 47%) !important;
+}
+
+td {
+  padding: 16px !important;
+  border-bottom: 1px solid hsl(217 33% 17%) !important;
+  color: hsl(210 40% 98%) !important;
+}
+
+tbody tr:hover {
+  background-color: hsla(45, 93%, 47%, 0.05) !important;
+}/* === CORRECTION NUCLEAIRE POUR LES INPUTS === */
+input, 
+textarea, 
+select,
+.bg-background,
+.bg-transparent,
+.border-input {
+  background-color: #1e293b !important; /* Bleu foncé pour le fond */
+  color: #ffffff !important; /* Texte blanc quand tu tapes */
+  caret-color: #ffffff !important; /* Le curseur blanc */
+  border: 1px solid #334155 !important;
+}
+
+/* La petite indication grise (placeholder) */
+input::placeholder, 
+textarea::placeholder,
+.placeholder\:text-muted-foreground {
+  color: #94a3b8 !important;
+}
+
+/* Les options du menu déroulant */
+select option {
+  background-color: #1e293b !important;
+  color: #f3eeee !important;
+}
